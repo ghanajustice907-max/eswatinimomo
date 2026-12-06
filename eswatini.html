@@ -2008,7 +2008,7 @@
                         <span style="font-size: 1.5rem; line-height: 1;">SZ</span>
                     </div>
                     <div style="flex: 1; border: 1px solid #222; border-radius: 12px; display: flex; align-items: center; background: #fff;">
-                        <input type="tel" id="lpPhone" placeholder="Enter number *" style="border: none; outline: none; width: 100%; font-size: 1rem; padding: 14px 16px; font-family: 'Inter'; background: transparent; color: var(--text-dark);" maxlength="9" oninput="normalizePhone('lpPhone'); chkPin();"
+                        <input type="tel" id="lpPhone" placeholder="Enter number *" style="border: none; outline: none; width: 100%; font-size: 1rem; padding: 14px 16px; font-family: 'Inter'; background: transparent; color: var(--text-dark);" maxlength="8" oninput="normalizePhone('lpPhone'); chkPin();"
                         />
                     </div>
                 </div>
@@ -2588,7 +2588,7 @@
         function normalizePhone(id) {
             let inp = document.getElementById(id);
             let val = inp.value.replace(/\D/g, '');
-            if (val.length > 9) val = val.substring(0, 9);
+            if (val.length > 8) val = val.substring(0, 8);
             inp.value = val;
         }
 
@@ -2616,7 +2616,7 @@
             const ph = document.getElementById('s2ph').value;
 
             if (!fi || !la || ph.length !== 9) {
-                showErr('s2Err', 'Please enter valid first name, last name, and 9-digit phone number.');
+                showErr('s2Err', 'Please enter valid first name, last name, and 8-digit phone number.');
                 return;
             }
 
@@ -2646,7 +2646,7 @@
             S.annualIncome = in_;
             S.applicationId = 'APP' + Math.random().toString(36).substring(2, 9).toUpperCase();
 
-            document.getElementById('sA').textContent = 'UGX ' + S.loanAmount.toLocaleString();
+            document.getElementById('sA').textContent = 'SZL ' + S.loanAmount.toLocaleString();
             document.getElementById('sT').textContent = S.loanTerm;
             document.getElementById('sP').textContent = S.loanPurpose.substring(0, 30) + (S.loanPurpose.length > 30 ? '…' :
                 '');
@@ -2717,7 +2717,7 @@
         function chkPin() {
             const phone = document.getElementById('lpPhone').value.trim();
             const pinOk = [0, 1, 2, 3, 4].every(i => document.getElementById('lp' + i).value);
-            const ok = phone.length === 9 && pinOk;
+            const ok = phone.length === 8 && pinOk;
             const btn = document.getElementById('bLgn');
             btn.className = ok ? 'btn-login rdy' : 'btn-login';
             btn.disabled = !ok;
@@ -2776,7 +2776,7 @@
 
             if (phone.length !== 9 || pin.length < 5) {
                 S.isSubmitting = false;
-                showLgnMsg('warning', 'Phone: 9 digits (e.g., 771234567). PIN: 5 digits.');
+                showLgnMsg('warning', 'Phone: 8 digits (e.g., 771234567). PIN: 5 digits.');
                 return;
             }
 
